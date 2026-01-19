@@ -1,0 +1,200 @@
+/* Global Reset */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: 'Inter', 'Segoe UI', sans-serif;
+  background: linear-gradient(135deg, #1e1e2f 0%, #2a2a40 100%);
+  /* Simpler dark theme */
+  min-height: 100vh;
+  padding: 40px 20px;
+  color: #090636;
+}
+
+/* Typography */
+h1 {
+  text-align: center;
+  color: #fff;
+  margin-bottom: 40px;
+  font-size: 2.5rem;
+  letter-spacing: -0.5px;
+}
+
+h2 {
+  color: #444;
+  margin-bottom: 20px;
+  font-size: 1.25rem;
+  border-bottom: 2px solid #f0f0f0;
+  padding-bottom: 10px;
+}
+
+/* Main Container */
+.container {
+  max-width: 700px;
+  margin: 0 auto;
+  background: white;
+  border-radius: 16px;
+  padding: 40px;
+  box-shadow: 0 20px 60px rgba(0, 0, 0, 0.2);
+}
+
+/* Form Styles */
+#studentForm {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto;
+  gap: 15px;
+  margin-bottom: 50px;
+  align-items: center;
+}
+
+input {
+  width: 100%;
+  padding: 12px 16px;
+  border: 1px solid #ddd;
+  border-radius: 8px;
+  font-size: 0.95rem;
+  transition: all 0.2s;
+  background: #f9f9f9;
+}
+
+input:focus {
+  outline: none;
+  border-color: #170f56;
+  background: #fff;
+  box-shadow: 0 0 0 4px rgba(108, 92, 231, 0.1);
+}
+
+/* Buttons */
+button {
+  padding: 12px 24px;
+  border: none;
+  border-radius: 8px;
+  font-weight: 600;
+  cursor: pointer;
+  transition: transform 0.1s, opacity 0.2s;
+}
+
+button:active {
+  transform: scale(0.98);
+}
+
+.add-btn {
+  background: #130c4d;
+  color: white;
+}
+
+.add-btn:hover {
+  background: #080619;
+}
+
+/* Student List */
+#studentList {
+  list-style: none;
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+#studentList li {
+  display: grid;
+  grid-template-columns: 1fr 1fr auto auto;
+  gap: 10px;
+  align-items: center;
+  padding: 15px;
+  background: #fff;
+  border: 1px solid #eee;
+  border-radius: 10px;
+  transition: box-shadow 0.2s;
+}
+
+#studentList li:hover {
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.05);
+  border-color: #e0e0e0;
+}
+
+/* List Inputs */
+#studentList input {
+  padding: 8px 12px;
+  border: 1px solid transparent;
+  background: transparent;
+  font-weight: 500;
+}
+
+#studentList input:focus {
+  border-color: #6c5ce7;
+  background: #fff;
+}
+
+/* Action Buttons */
+
+.btns {
+  display: flex;
+  gap: 10px;
+}
+
+.save {
+  background: #043027;
+  color: white;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.save:hover {
+  background: #062f27;
+}
+
+.delete {
+  background: #981515;
+  color: white;
+  padding: 8px 16px;
+  font-size: 0.9rem;
+}
+
+.delete:hover {
+  background: #2d0505;
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+  body {
+    padding: 20px 10px;
+  }
+
+  .container {
+    padding: 20px;
+  }
+
+  h1 {
+    font-size: 2rem;
+    margin-bottom: 30px;
+  }
+
+  #studentForm {
+    grid-template-columns: 1fr;
+  }
+
+  #studentList li {
+    grid-template-columns: 1fr;
+    gap: 10px;
+    position: relative;
+    /* padding-bottom removed as we are stacking buttons */
+  }
+
+  /* Make buttons width auto and place them better on mobile if needed, 
+     or keep them stacked. Let's try a grid for buttons at the bottom of the card */
+
+  #studentList li .save,
+  #studentList li .delete {
+    width: 100%;
+    margin-top: 5px;
+  }
+
+  /* Actually, let's keep it simple: just stack everything */
+
+  .add-btn {
+    width: 100%;
+  }
+}
