@@ -1,4 +1,9 @@
 import fs from 'node:fs/promises';
+import path from 'node:path';
+import { fileURLToPath } from 'node:url';
+
+const __filename = fileURLToPath(import.meta.url);
+const __dirname = path.dirname(__filename);
 
 async function readJSON(file) {
     try {
@@ -6,7 +11,8 @@ async function readJSON(file) {
         return JSON.parse(data);
     } catch (error) {
         if (error.code === 'ENOENT') {
-            await fs.mkdir('data', { recursive: true });
+            const dataDir = path.dirname(file);
+            await fs.mkdir(dataDir, { recursive: true });
             await fs.writeFile(file, '[]', 'utf-8');
             return [];
         }
@@ -19,7 +25,7 @@ async function writeJSON(file, data) {
 }
 
 export async function handleStudents(req, res) {
-    const file = "data/students.json";
+    const file = path.join(__dirname, '../data/students.json');
     let students = await readJSON(file);
 
     // READ
