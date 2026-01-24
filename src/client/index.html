@@ -7,26 +7,69 @@
   <link rel="stylesheet" href="style.css">
   <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
   <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
 </head>
 
 <body>
 
   <h1>Attendance App</h1>
 
-  <div class="container">
-    <h2>Add Student</h2>
-    <form id="studentForm">
-      <input id="studentName" placeholder="Student name" required />
-      <input id="matricNumber" placeholder="Matric Number" required />
-      <button class="add-btn">Add</button>
-    </form>
+  <div class="nav-container">
+    <button class="nav-btn active" data-target="students-view">Students</button>
+    <button class="nav-btn" data-target="attendance-view">Attendance</button>
+    <button class="nav-btn" data-target="dashboard-view">Dashboard</button>
+  </div>
 
-    <h2>Students</h2>
-    <ul id="studentList"></ul>
+  <!-- STUDENTS VIEW -->
+  <div id="students-view" class="view-section active">
+    <div class="container">
+      <h2>Add Student</h2>
+      <form id="studentForm">
+        <input id="studentName" placeholder="Student name" required />
+        <input id="matricNumber" placeholder="Matric Number" required />
+        <button class="add-btn">Add</button>
+      </form>
 
-    <div class="export-container">
-      <button id="exportExcel" class="export-btn excel-btn">Export to Excel</button>
-      <button id="exportPDF" class="export-btn pdf-btn">Export to PDF</button>
+      <h2>Students</h2>
+      <ul id="studentList"></ul>
+
+      <div class="export-container">
+        <button id="exportExcel" class="export-btn excel-btn">Export to Excel</button>
+        <button id="exportPDF" class="export-btn pdf-btn">Export to PDF</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ATTENDANCE VIEW -->
+  <div id="attendance-view" class="view-section" style="display: none;">
+    <div class="container">
+      <h2>Mark Attendance</h2>
+      <div class="date-picker">
+        <label>Date: </label>
+        <input type="date" id="attendanceDate">
+      </div>
+      <ul id="attendanceList"></ul>
+    </div>
+  </div>
+
+  <!-- DASHBOARD VIEW -->
+  <div id="dashboard-view" class="view-section" style="display: none;">
+    <div class="container">
+      <h2>Dashboard</h2>
+      <div class="stats-cards">
+        <div class="card">
+          <h3>Total Students</h3>
+          <p id="totalStudents">0</p>
+        </div>
+        <div class="card">
+          <h3>Attendance Rate</h3>
+          <p id="avgAttendance">0%</p>
+        </div>
+      </div>
+      <div class="chart-container">
+        <canvas id="attendanceChart"></canvas>
+      </div>
     </div>
   </div>
 
