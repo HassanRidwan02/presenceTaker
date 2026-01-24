@@ -379,3 +379,13 @@ button:active {
     grid-template-columns: 1fr;
   }
 }
+
+/* Footer */
+footer {
+  text-align: center;
+  padding: 20px;
+  margin-top: 40px;
+  color: #888;
+  font-size: 0.9rem;
+  font-weight: 500;
+}
