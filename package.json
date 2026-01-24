@@ -6,7 +6,7 @@
     "author": "devlyStacked",
     "type": "module",
     "scripts": {
-        "start": "node server/server.js",
+        "start": "node src/server/server.js",
         "test": "echo \"Error: no test specified\" && exit 1"
     }
 }
